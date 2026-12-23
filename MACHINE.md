@@ -35,3 +35,12 @@ Deploy LFM3-1.7B locally with llama.cpp, CPU-only, single user, reasoning disabl
   - Total estimate: ~2–2.5 GiB. Fits comfortably in 12 GiB available.
 - Disk: model file ~1.02 GiB + Docker image ~1–2 GiB, against 63 GB free. Fits.
 - Ollama (port 11434) is left untouched; its memory is already excluded from the 12 GiB available figure.
+
+## Deployed
+
+- Date: 2026-12-23.
+- Engine and version: llama.cpp v1.2.0, official Docker CPU image `ghcr.io/ggml-org/llama.cpp:server-v1.2.0` (container `llamacpp-lfm3`, started with `docker compose up -d`).
+- Model name returned by `/v1/models`: `/models/LFM3-1.7B-Q4_K_M.gguf`.
+- Port: 8000, published on 127.0.0.1 only.
+- API key: no (the server listens on loopback only and no key is set).
+- Test: "Write three sentences about the sea." — 58 completion tokens, no `reasoning_content` field and no `<think>` block (reasoning off confirmed). Generation speed: 5.02 tokens/s (prompt eval: 14.48 tokens/s).

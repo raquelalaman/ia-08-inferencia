@@ -1,0 +1,33 @@
+services:
+  llamacpp:
+    # Official llama.cpp CPU server image, pinned to the v1.2.0 release (never "latest").
+    image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0
+    container_name: llamacpp-lfm3
+    # Model weights live in a named volume so they are downloaded only once and never stored in the repo.
+    volumes:
+      - models:/models
+    ports:
+      # Publish only on loopback; inside the container the server binds 0.0.0.0 so the mapping works.
+      - "127.0.0.1:8000:8000"
+    environment:
+      # Path to the model file inside the models volume.
+      LLAMA_ARG_MODEL: /models/LFM3-1.7B-Q4_K_M.gguf
+      # Context window from the proposal.
+      LLAMA_ARG_CTX_SIZE: "32768"
+      # Bind to all interfaces inside the container; the host port is published on 127.0.0.1 only.
+      LLAMA_ARG_HOST: 0.0.0.0
+      # The server default port is 9931, so set it explicitly to the proposal's port.
+      LLAMA_ARG_PORT: "8000"
+      # Single concurrent user.
+      LLAMA_ARG_N_PARALLEL: "1"
+      # Manufacturer-recommended sampling parameters.
+      LLAMA_ARG_TEMPERATURE: "0.1"
+      LLAMA_ARG_TOP_K: "50"
+      LLAMA_ARG_REPEAT_PENALTY: "1.1"
+      # Disable reasoning/thinking for real, as the proposal requires.
+      LLAMA_ARG_REASONING: "off"
+    # The model must not come back after a reboot.
+    restart: "no"
+
+volumes:
+  models:
